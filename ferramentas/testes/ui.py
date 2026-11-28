@@ -1,9 +1,10 @@
 import asyncio, re
 from playwright.async_api import async_playwright
-BASE="http://localhost:8765/"
+import sys
+BASE=sys.argv[1] if len(sys.argv)>1 else "http://localhost:8765/"
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = await p.chromium.launch()
         errs=[]; bad=[]
         for name,vp in [("desktop",{"width":1280,"height":900}),("celular",{"width":375,"height":740})]:
             pg = await b.new_page(viewport=vp)
@@ -27,7 +28,7 @@ async def main():
             sw = await pg.evaluate("document.documentElement.scrollWidth"); print(name,"largura",sw,"viewport",vp["width"])
             await pg.select_option("#motivo","pedido"); await pg.select_option("#aviso","naoCumprido"); await pg.click("button[type=submit]")
             t = await pg.text_content("#res"); print(name,"pedido desconto aviso presente:", "aviso não cumprido" in t)
-            await pg.screenshot(path=f"/home/claude/lab001-tests/{name}.png", full_page=False)
+            await pg.screenshot(path=f"/tmp/{name}.png", full_page=False)
         print("ERROS JS:", errs); print("LINKS RUINS:", bad)
         await b.close()
 asyncio.run(main())
