@@ -1,0 +1,197 @@
+{
+"01": {
+"b": [
+0,
+3.6,
+7.4,
+11.8,
+15.53
+],
+"t": [
+"Saiu da empresa? Ela tem dez dias pra pagar sua rescisão.",
+"São dez dias corridos, contados do fim do contrato.",
+"Atrasou? A empresa deve uma multa de um salário.",
+"O valor está certo? Confira na calculadora grátis. O link está no perfil."
+]
+},
+"02": {
+"b": [
+0,
+3.23,
+7.0,
+10.8,
+14.8,
+18.6,
+22.6,
+26.33
+],
+"t": [
+"Fez acordo pra sair? Veja o que muda.",
+"Aviso indenizado? Você recebe metade.",
+"A multa do FGTS cai de quarenta pra vinte por cento.",
+"Você pode sacar até oitenta por cento do FGTS.",
+"No acordo, não tem seguro-desemprego.",
+"Saldo de salário, décimo terceiro e férias continuam inteiros.",
+"Antes de assinar, compare. Calculadora grátis no perfil."
+]
+},
+"03": {
+"b": [
+0,
+3.03,
+6.8,
+11.0,
+15.6,
+19.33
+],
+"t": [
+"A segunda parcela do décimo terceiro veio menor? Isso não é erro.",
+"A primeira é metade do salário, sem INSS e sem imposto.",
+"Os descontos do décimo terceiro inteiro saem só na segunda parcela.",
+"Salário de três mil: primeira de mil e quinhentos, segunda de mil duzentos e cinquenta e um reais e quarenta centavos.",
+"Calcule o seu grátis. O link está no perfil."
+]
+},
+"04": {
+"b": [
+0,
+3.43,
+7.4,
+11.4,
+15.8,
+19.53
+],
+"t": [
+"Contrato de experiência pode passar de noventa dias?",
+"Não. Noventa dias é o limite.",
+"Pode ser prorrogado uma única vez, dentro dos noventa dias.",
+"Passou disso? Vira contrato por prazo indeterminado, com todos os direitos.",
+"Saiu do emprego? Calcule sua rescisão grátis."
+]
+},
+"05": {
+"b": [
+0,
+3.03,
+7.0,
+11.2,
+15.6,
+19.4,
+23.13
+],
+"t": [
+"Zero de imposto no seu décimo terceiro?",
+"Se ele for de até cinco mil reais, o imposto fica zerado este ano.",
+"São trezentos e doze reais e oitenta e nove a menos.",
+"De cinco mil até sete mil trezentos e cinquenta reais, o imposto diminui.",
+"Atenção: o INSS continua, na segunda parcela.",
+"Calcule o seu grátis. O link está no perfil."
+]
+},
+"06": {
+"b": [
+0,
+3.03,
+6.8,
+11.2,
+15.2,
+18.93
+],
+"t": [
+"Dezesseis de dezembro: fim da escala seis por um.",
+"Duas folgas por semana, uma de preferência no domingo.",
+"Até quarenta e duas horas por semana, e oito por dia.",
+"E o salário não pode cair.",
+"Calcule o seu grátis. O link está no perfil."
+]
+},
+"07": {
+"b": [
+0,
+3.03,
+7.2,
+11.4,
+15.6,
+20.0,
+23.73
+],
+"t": [
+"Sua hora extra vai subir.",
+"A partir de dezesseis de dezembro, o divisor passa de duzentos e vinte pra duzentos e dez.",
+"Quem ganha três mil: a hora vai de treze e sessenta e quatro pra quatorze e vinte e nove.",
+"E a hora extra de cinquenta por cento vai pra vinte e um e quarenta e três.",
+"Em dezembro do ano que vem, com quarenta horas, o divisor cai pra duzentos.",
+"Calcule o seu grátis. O link está no perfil."
+]
+},
+"08": {
+"b": [
+0,
+3.03,
+7.2,
+11.2,
+15.2,
+19.0,
+22.73
+],
+"t": [
+"A empresa encerrou sua experiência antes da data?",
+"Ela paga metade do que faltava até o fim do contrato.",
+"Exemplo: faltavam vinte dias, você recebe dez dias de salário.",
+"Se foi você que saiu antes, pode ter que indenizar, até esse limite.",
+"Tem cláusula de rescisão antecipada? Valem as regras do aviso prévio.",
+"Calcule o seu grátis. O link está no perfil."
+]
+},
+"09": {
+"b": [
+0,
+3.03,
+6.6,
+11.2,
+15.6,
+19.33
+],
+"t": [
+"Grávida pode ser demitida?",
+"Sem justa causa, não. Ela tem estabilidade.",
+"Da confirmação da gravidez até cinco meses depois do parto.",
+"Mesmo se a empresa não sabia. Basta a gravidez ser anterior à demissão.",
+"Calcule o seu grátis. O link está no perfil."
+]
+},
+"10": {
+"b": [
+0,
+3.23,
+7.8,
+12.4,
+16.6,
+20.33
+],
+"t": [
+"Acidente de trabalho? Doze meses de estabilidade.",
+"Quando acaba o auxílio acidentário, o emprego fica garantido por pelo menos doze meses.",
+"Em regra, pra quem ficou mais de quinze dias afastado e recebeu o auxílio.",
+"Doença causada pelo trabalho também conta.",
+"Calcule o seu grátis. O link está no perfil."
+]
+},
+"11": {
+"b": [
+0,
+3.03,
+6.8,
+11.0,
+15.6,
+19.33
+],
+"t": [
+"Entrou na empresa este ano? Você também tem décimo terceiro.",
+"Cada mês trabalhado vale um doze avos.",
+"Trabalhou quinze dias ou mais no mês? Conta como mês inteiro.",
+"Entrou em dez de agosto, salário de dois mil e quatrocentos: cinco doze avos, mil reais brutos.",
+"Calcule o seu grátis. O link está no perfil."
+]
+}
+}
