@@ -67,7 +67,10 @@
     const diasAvisoCheio = Math.min(90, 30 + 3 * anos);
     let diasAvisoIndenizado = 0;
     if (motivo === 'semJusta' && i.aviso === 'indenizado') diasAvisoIndenizado = diasAvisoCheio;
-    if (motivo === 'acordo' && i.aviso === 'indenizado') diasAvisoIndenizado = Math.round(diasAvisoCheio / 2);
+    // acordo (CLT art. 484-A, I, a): paga METADE DO VALOR do aviso indenizado (ex.: 45 dias -> 22,5 dias de salário);
+    // a projeção do contrato para 13º/férias usa a metade arredondada em dias inteiros
+    const metadeAviso = motivo === 'acordo' && i.aviso === 'indenizado';
+    if (metadeAviso) diasAvisoIndenizado = Math.round(diasAvisoCheio / 2);
     const fimProjetado = addDays(saida, diasAvisoIndenizado);
 
     // dias trabalhados no mês da saída: conta da admissão se for o mesmo mês; saída no último dia do mês = 30 (mês comercial)
@@ -77,7 +80,7 @@
     diasMes = Math.min(30, Math.max(1, diasMes));
     const v = {};
     v.saldoSalario = r2(sal / 30 * diasMes);
-    v.avisoIndenizado = r2(sal / 30 * diasAvisoIndenizado);
+    v.avisoIndenizado = r2(metadeAviso ? sal / 30 * diasAvisoCheio / 2 : sal / 30 * diasAvisoIndenizado);
     const temProp = motivo !== 'justaCausa';
     const m13 = temProp ? meses13(adm, fimProjetado) : 0;
     v.decimoTerceiro = r2(sal / 12 * m13);
@@ -108,7 +111,7 @@
     const fgts = { saldo: saldoFgts, estimado: fgtsEstimado, multa: r2(saldoFgts * multaPct), saque: r2(saldoFgts * saquePct) };
     const seguroDesemprego = motivo === 'semJusta';
     return { verbas: v, descontos: d, bruto, descontosTotal: descontos, liquido, fgts, seguroDesemprego,
-      info: { anos, diasAvisoCheio, diasAvisoIndenizado, meses13: m13, mesesFerias: mf, diasMes } };
+      info: { anos, diasAvisoCheio, diasAvisoIndenizado, metadeAviso, meses13: m13, mesesFerias: mf, diasMes } };
   }
   const api = { calcular, inss, irrf, meses13, mesesFerias };
   if (typeof module !== 'undefined') module.exports = api; else root.LabCalc = api;

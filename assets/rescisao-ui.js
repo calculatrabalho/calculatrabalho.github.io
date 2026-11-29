@@ -21,7 +21,7 @@
     let r; try { r = LabCalc.calcular(dados); } catch (err) { $('erro').textContent = 'A data de saída precisa ser depois da admissão.'; return; }
     const v=r.verbas, d=r.descontos, linha=(t,x,neg)=> x ? `<tr><td>${t}</td><td class="${neg?'neg':''}">${neg?'− ':''}${brl(x)}</td></tr>` : '';
     $('res').innerHTML = `<div class="big">Você recebe, estimado<strong>${brl(r.liquido)}</strong><span class="hint">na rescisão, já com descontos</span></div>
-    <table>${linha('Saldo de salário ('+r.info.diasMes+' dias)', v.saldoSalario)}${linha('Aviso prévio indenizado ('+r.info.diasAvisoIndenizado+' dias)', v.avisoIndenizado)}
+    <table>${linha('Saldo de salário ('+r.info.diasMes+' dias)', v.saldoSalario)}${linha('Aviso prévio indenizado ('+(r.info.metadeAviso ? 'metade de '+r.info.diasAvisoCheio : r.info.diasAvisoIndenizado)+' dias)', v.avisoIndenizado)}
     ${linha('13º proporcional ('+r.info.meses13+'/12)', v.decimoTerceiro)}${linha('Férias proporcionais ('+r.info.mesesFerias+'/12)', v.feriasProporcionais)}
     ${linha('Férias vencidas', v.feriasVencidas)}${linha('1/3 de férias', v.tercoFerias)}
     ${linha('INSS', d.inssSalario + d.inss13, true)}${linha('Imposto de Renda', d.irSalario + d.ir13, true)}${linha('Desconto do aviso não cumprido', d.avisoNaoCumprido, true)}

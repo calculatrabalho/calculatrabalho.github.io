@@ -32,8 +32,19 @@ eq('C venc', r.verbas.feriasVencidas, 2400); eq('C terco', r.verbas.tercoFerias,
 // Caso D: acordo, aviso indenizado metade, sal 4000, 5 anos
 r = C.calcular({ salario: 4000, admissao: '2021-02-01', saida: '2026-08-31', motivo: 'acordo', aviso: 'indenizado', feriasVencidas: 0, saldoFgts: 20000 });
 eq('D aviso cheio', r.info.diasAvisoCheio, 45); eq('D aviso ind', r.info.diasAvisoIndenizado, 23);
-eq('D aviso valor', r.verbas.avisoIndenizado, Math.round(4000/30*23*100)/100);
+eq('D aviso valor (metade do valor, CLT 484-A)', r.verbas.avisoIndenizado, 3000);
+eq('D metadeAviso', r.info.metadeAviso, true);
 eq('D multa', r.fgts.multa, 4000); eq('D saque', r.fgts.saque, 16000);
+// Caso D2: acordo com aviso ímpar (51 dias, 7 anos), sal 2500 -> metade do valor = 2500/30*25,5 = 2125
+r = C.calcular({ salario: 2500, admissao: '2019-03-01', saida: '2026-11-30', motivo: 'acordo', aviso: 'indenizado', feriasVencidas: 0, saldoFgts: 10000 });
+eq('D2 aviso cheio', r.info.diasAvisoCheio, 51); eq('D2 aviso valor', r.verbas.avisoIndenizado, 2125);
+eq('D2 multa 20%', r.fgts.multa, 2000); eq('D2 saque 80%', r.fgts.saque, 8000);
+// Caso D3: acordo com aviso trabalhado -> nada de aviso indenizado
+r = C.calcular({ salario: 2500, admissao: '2019-03-01', saida: '2026-11-30', motivo: 'acordo', aviso: 'trabalhado', feriasVencidas: 0, saldoFgts: 10000 });
+eq('D3 aviso trabalhado', r.verbas.avisoIndenizado, 0); eq('D3 metadeAviso', r.info.metadeAviso, false);
+// Caso D4: sem justa causa não usa metade (51 dias inteiros = 4250)
+r = C.calcular({ salario: 2500, admissao: '2019-03-01', saida: '2026-11-30', motivo: 'semJusta', aviso: 'indenizado', feriasVencidas: 0, saldoFgts: 10000 });
+eq('D4 aviso inteiro', r.verbas.avisoIndenizado, 4250);
 // Caso E: aviso máximo 90 dias (25 anos)
 r = C.calcular({ salario: 5000, admissao: '2000-01-01', saida: '2026-06-30', motivo: 'semJusta', aviso: 'trabalhado', feriasVencidas: 0, saldoFgts: 1 });
 eq('E aviso cheio', r.info.diasAvisoCheio, 90); eq('E aviso ind (trabalhado)', r.verbas.avisoIndenizado, 0);
