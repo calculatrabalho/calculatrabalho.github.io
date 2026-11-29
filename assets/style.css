@@ -18,3 +18,4 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px s
 .tools span{color:var(--muted);font-size:.9rem;display:block}.erro{color:#a33;font-weight:600}
 details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}
 .tipos td:last-child{white-space:normal;text-align:left}.tipos td:first-child{width:38%;vertical-align:top}
+.t4 td{white-space:normal;text-align:right;padding:6px 3px;font-size:.9rem}.t4 td:first-child{text-align:left}@media(max-width:620px){.t4 td{font-size:.8rem}}
