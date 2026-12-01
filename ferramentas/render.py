@@ -81,7 +81,9 @@ def video(pasta,nome,cenas):
     inp=[]; fl=[]
     for i,(p,dur) in enumerate(segs):
         inp+=["-loop","1","-t",str(dur),"-i",p]
-        fl.append(f"[{i}:v]scale=1080:1920,format=yuv420p,fade=t=in:st=0:d=0.25,fade=t=out:st={dur-0.25}:d=0.25,setsar=1[v{i}]")
+        # regra da capa (Diego 30/11): o 1º quadro nunca é preto -> sem fade de entrada na cena 0
+        fin="" if i==0 else "fade=t=in:st=0:d=0.25,"
+        fl.append(f"[{i}:v]scale=1080:1920,format=yuv420p,{fin}fade=t=out:st={dur-0.25}:d=0.25,setsar=1[v{i}]")
     fl.append("".join(f"[v{i}]" for i in range(len(segs)))+f"concat=n={len(segs)}:v=1:a=0[out]")
     subprocess.run(["ffmpeg","-y","-loglevel","error",*inp,"-filter_complex",";".join(fl),"-map","[out]","-r","30","-c:v","libx264","-preset","veryfast","-crf","20","-movflags","+faststart",f"{pasta}/{nome}.mp4"],check=True)
     return sum(d for _,d in segs)
