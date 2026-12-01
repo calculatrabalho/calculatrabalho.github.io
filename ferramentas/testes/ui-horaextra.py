@@ -2,7 +2,7 @@ import asyncio, sys
 from playwright.async_api import async_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765/"
 PAGES = ["", "hora-extra/", "rescisao/", "seguro-desemprego/", "13-salario/", "checklist-rescisao/", "artigos/",
-         "artigos/fim-da-escala-6x1-o-que-muda/", "artigos/banco-de-horas-fim-da-escala-6x1/", "sobre.html"]
+         "artigos/fim-da-escala-6x1-o-que-muda/", "artigos/banco-de-horas-fim-da-escala-6x1/", "artigos/adicional-noturno-como-calcular/", "artigos/13-salario-nao-pago-o-que-fazer/", "sobre.html"]
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -28,6 +28,10 @@ async def main():
             print(name, "3000/10h/15-12 ->", await pg.text_content("#res .big strong"))
             await pg.fill("#data","2026-12-16"); await pg.click("button[type=submit]")
             print(name, "3000/10h/16-12 ->", await pg.text_content("#res .big strong"))
+            t = await pg.text_content("#res"); print(name, "DSR 16-12 (esperado R$ 35,71) ->", "35,71" in t)
+            await pg.fill("#data","2026-12-15"); await pg.click("button[type=submit]")
+            t = await pg.text_content("#res"); print(name, "DSR 15-12 (esperado ausente) ->", "DSR" not in t)
+            await pg.fill("#data","2026-12-16")
             await pg.fill("#horas","10:00"); await pg.fill("#noturnas","7"); await pg.click("button[type=submit]")
             print(name, "+7h noturnas ->", await pg.text_content("#res .big strong"))
             await pg.fill("#noturnas",""); await pg.select_option("#jornada","200"); await pg.fill("#data","2026-11-30"); await pg.click("button[type=submit]")

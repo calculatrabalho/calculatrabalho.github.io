@@ -25,6 +25,7 @@
     <tr><td>Horas extras: ${fmtH(r.horas)}</td><td>${brl(r.totalHE)}</td></tr>
     ${hn > 0 ? `<tr><td>Adicional noturno 20%: ${fmtH(hn)} de relógio = ${String(r.hnComputadas).replace('.', ',')} horas noturnas</td><td>${brl(r.adNoturno)}</td></tr>` : ''}
     <tr class="total"><td>Total bruto (antes de INSS e IR)</td><td>${brl(r.total)}</td></tr></table>
+    ${r.dsr !== null ? `<p class="hint"><strong>Se essas horas se repetem toda semana (habituais)</strong>, elas também aumentam o pagamento das folgas (DSR): cerca de <strong>${brl(r.dsr)}</strong> a mais no mês, 1/6 do valor (Portaria MTE 2.041/2026, art. 11, § 7º). Esse valor não está somado ao total.</p>` : ''}
     ${horas > 0 && !divisor ? `<h3>Mesmas horas extras em cada fase</h3><table class="t4"><tr><td><strong>Período</strong></td><td><strong>Hora normal</strong></td><td><strong>Horas extras</strong></td></tr>${linhasCmp}</table>
     <p class="hint">O salário mensal não muda. Como a jornada diminui, cada hora vale mais, e a hora extra também.</p>` : ''}`;
     $('res').hidden = false; $('res').scrollIntoView({behavior:'smooth', block:'start'});

@@ -37,4 +37,11 @@ eq('cmp 220', cmp[0].total, 204.55); eq('cmp 210', cmp[1].total, 214.29); eq('cm
 // Leitura de horas
 eq('ler 10', H.lerHoras('10'), 10); eq('ler 10,5', H.lerHoras('10,5'), 10.5); eq('ler 10:30', H.lerHoras('10:30'), 10.5);
 eq('ler 7h45', H.lerHoras('7h45'), 7.75); eq('ler vazio', H.lerHoras(''), 0); eq('ler 10:75 inválido', H.lerHoras('10:75'), NaN); eq('ler abc', H.lerHoras('abc'), NaN);
+// Reflexo no DSR (Portaria MTE 2.041/2026 art. 11 § 7º): 1/6, só para datas a partir de 16/12/2026 (conferido em Python 01/12)
+eq('dsr 3000/10h/16-12', H.calcular({ salario: 3000, horas: 10, data: '2026-12-16' }).dsr, 35.71);
+eq('dsr +7h noturnas', H.calcular({ salario: 3000, horas: 10, data: '2027-02-01', horasNoturnas: 7 }).dsr, 39.52);
+eq('dsr 2000/20h/100%', H.calcular({ salario: 2000, horas: 20, adicional: 100, data: '2027-03-10' }).dsr, 63.49);
+eq('dsr 40h divisor 200 em 2028', H.calcular({ salario: 5000, horas: 12.5, data: '2028-01-01' }).dsr, 78.13);
+const antes = H.calcular({ salario: 3000, horas: 10, data: '2026-12-15' }).dsr; if (antes === null) ok++; else { fail++; console.log('FALHA dsr antes de 16/12 deveria ser null', antes); }
+const vazio = H.calcular({ salario: 3000, horas: 10, data: '' }).dsr; if (vazio === null) ok++; else { fail++; console.log('FALHA dsr data vazia', vazio); }
 console.log(`Hora extra · OK ${ok} · FALHAS ${fail}`); if (fail) process.exit(1);
